@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeReboot (CodeReb00t) | Devansh Kumar Gupta, Software Engineer</title>
+<meta name="description" content="CodeReboot, written CodeReb00t on GitHub, is Devansh Kumar Gupta: a full-stack engineer in Pune working in Go, TypeScript and Java. Projects and open source.">
+<link rel="canonical" href="https://codereboot.me/">
+<link rel="icon" href="https://github.com/CodeReb00t.png?size=64">
+<meta name="theme-color" content="#ff9ccb">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="CodeReboot">
+<meta property="og:title" content="CodeReboot (CodeReb00t) | Devansh Kumar Gupta">
+<meta property="og:description" content="Full-stack engineer working in Go, TypeScript and Java. Projects and open source.">
+<meta property="og:url" content="https://codereboot.me/">
+<meta property="og:image" content="https://github.com/CodeReb00t.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"CodeReboot","alternateName":["CodeReb00t","codereboot.me"],"url":"https://codereboot.me/"},
+{"@type":"ProfilePage","url":"https://codereboot.me/","mainEntity":{"@type":"Person","name":"Devansh Kumar Gupta","alternateName":["CodeReboot","CodeReb00t"],"url":"https://codereboot.me/","image":"https://github.com/CodeReb00t.png","jobTitle":"Software Engineer","sameAs":["https://github.com/CodeReb00t","https://www.linkedin.com/in/devansh-kumar-gupta","https://leetcode.com/CodeReb00t","https://devpost.com/CodeReb00t"]}}]}
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Six+Caps&display=swap">
+<style>
+:root { --field: #ff9ccb; --ink: #24083a; --pad: clamp(16px, 3vw, 44px); --w: calc(100vw - 2 * var(--pad)); }
+* { box-sizing: border-box; }
+body { margin: 0; padding: var(--pad); background: var(--field); color: var(--ink); font: 19px/1.45 'Familjen Grotesk', sans-serif; overflow-x: hidden; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+h1 { --em: calc(var(--w) / 3.72); display: flex; justify-content: space-between; margin: 0; font: 400 var(--em)/.844 'Six Caps', Impact, sans-serif; height: .85em; white-space: nowrap; }
+h1 > span { position: relative; top: -.025em; margin: 0 -.025em; }
+canvas { width: .86em; height: .86em; border: .062em solid var(--ink); border-radius: 50%; cursor: grab; touch-action: pan-y; flex: none; }
+canvas.on-ball { cursor: pointer; }
+canvas.held { cursor: grabbing; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.intro { display: grid; grid-template-columns: 1fr auto; gap: 28px 48px; align-items: start; margin: clamp(28px, 4vw, 56px) 0 clamp(64px, 9vw, 128px); }
+.intro p { margin: 0 0 14px; max-width: 32em; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.35; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 600; }
+button { font: 700 clamp(24px, 2.4vw, 34px)/1 'Familjen Grotesk', sans-serif; color: var(--field); background: var(--ink); border: 0; border-radius: 99px; padding: .7em 1.2em .75em; cursor: pointer; }
+button:active { transform: scale(.95); }
+.work { display: grid; grid-template-columns: 1.6fr 1fr; gap: 64px clamp(32px, 6vw, 96px); align-items: start; }
+h2 { font-size: clamp(28px, 3vw, 44px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 20px; max-width: 14em; text-wrap: balance; }
+ul { list-style: none; margin: 0; padding: 0; border-top: 4px solid var(--ink); }
+li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; padding: 14px 0 16px; border-bottom: 2px solid var(--ink); }
+li a { font-size: 25px; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; text-decoration: none; overflow-wrap: anywhere; }
+li a::after { content: ''; position: absolute; inset: 0; }
+li p { margin: 0; grid-column: 1; max-width: 34em; }
+li small { grid-area: 1 / 2; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+li small::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: var(--c, #fff); }
+li:hover, li.lit { background: var(--c, #fff); box-shadow: -12px 0 var(--c, #fff), 12px 0 var(--c, #fff); }
+footer { margin-top: 72px; max-width: 34em; }
+@media (max-width: 720px) {
+  h1 { --em: calc(var(--w) / 2.09); flex-wrap: wrap; height: auto; row-gap: .1em; }
+  h1 > .word { font-size: calc(var(--w) / 1.6); width: 100%; margin: 0; left: -.03em; }
+  .intro, .work { grid-template-columns: 1fr; }
+  button { justify-self: start; }
+  li p { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<h1>
+  <span class="sr">CodeReboot</span>
+  <span class="word" aria-hidden="true">CODEREB</span>
+  <canvas data-list="repos" aria-hidden="true"></canvas>
+  <canvas data-list="prs" aria-hidden="true"></canvas>
+  <span aria-hidden="true">T</span>
+</h1>
+
+<div class="intro">
+  <div>
+    <p>I'm Devansh Kumar Gupta, a full-stack engineer in Pune, India, working in Go, TypeScript and Java. CodeReboot is spelled <strong>CodeReb00t</strong> on GitHub, and the two zeros hold my work. Give them a spin.</p>
+    <p>Right now I'm building <a href="https://operonstudio.tech">OperonStudio</a>, which is in public beta.</p>
+    <nav>
+      <a href="https://github.com/CodeReb00t" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/devansh-kumar-gupta" rel="me">LinkedIn</a>
+      <a href="https://leetcode.com/CodeReb00t" rel="me">LeetCode</a>
+      <a href="https://devpost.com/CodeReb00t" rel="me">Devpost</a>
+    </nav>
+  </div>
+  <button type="button" hidden>Reboot</button>
+</div>
+
+<main class="work">
+  <section>
+    <h2>In the first zero, things I built</h2>
+    <ul id="repos"></ul>
+  </section>
+  <section>
+    <h2>In the second, pull requests merged into other people's code</h2>
+    <ul id="prs"></ul>
+  </section>
+</main>
+<footer>Every ball is a public repo or a merged pull request. This page updates itself from GitHub.</footer>
+
+<script type="module">
+import { load, list } from './sync.mjs'
+
+const COLORS = { TypeScript: '#5aa9ff', JavaScript: '#ffe14d', Go: '#3fe0d0', Rust: '#ff7a3d', Java: '#ffb01f', Kotlin: '#c9a0ff', Python: '#8fe388', Shell: '#8fe388', Merged: '#b48aff' }
+const INK = '#24083a'
+const REST = -1.05 // the angle of the slash in a slashed zero
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+const h1 = document.querySelector('h1')
+const TAU = Math.PI * 2
+
+// Physics runs in a unit circle, so resizing only changes how it is drawn.
+class Drum {
+  constructor(canvas) {
+    this.canvas = canvas
+    this.ctx = canvas.getContext('2d')
+    this.ul = document.getElementById(canvas.dataset.list)
+    this.angle = REST
+    this.spin = 0
+    this.motor = 0
+    this.balls = []
+    this.fill()
+    this.resize()
+    canvas.addEventListener('pointerdown', e => this.grab(e))
+    canvas.addEventListener('pointermove', e => this.move(e))
+    canvas.addEventListener('pointerup', e => this.drop(e))
+    canvas.addEventListener('pointercancel', () => this.drop())
+    canvas.addEventListener('pointerleave', () => this.light(null))
+    this.ul.addEventListener('pointerover', e => this.hop(e.target.closest('li')))
+    this.ul.addEventListener('focusin', e => this.hop(e.target.closest('li')))
+  }
+
+  fill() {
+    const rows = [...this.ul.children]
+    const old = new Map(this.balls.map(b => [b.url, b]))
+    // Newest work gets the biggest ball, and all balls shrink together as the list grows.
+    const sizes = rows.map((_, i) => 1 - .45 * i / Math.max(rows.length, 4))
+    const area = sizes.reduce((sum, s) => sum + s * s, 0)
+    const scale = Math.min(.3, Math.sqrt(.46 / area))
+    this.balls = rows.map((li, i) => {
+      const url = li.querySelector('a').href
+      const color = COLORS[li.dataset.kind] || '#fff'
+      li.style.setProperty('--c', color)
+      const side = i % 2 ? 1 : -1
+      const b = old.get(url) || { x: side * .35 + (i % 3 - 1) * .1, y: -.3 - (i % 4) * .1, vx: 0, vy: 0, turn: (i % 5 - 2) * .3, side }
+      return Object.assign(b, { li, url, color, r: scale * sizes[i], words: li.dataset.ball.split(/[-_ ]/) })
+    })
+    this.wake()
+  }
+
+  resize() {
+    const px = this.canvas.clientWidth
+    this.canvas.width = this.canvas.height = Math.round(px * devicePixelRatio)
+    this.draw()
+  }
+
+  wake() { this.quiet = 0; start() }
+
+  step(dt) {
+    if (!this.held) {
+      if (this.motor > 0) { this.motor -= dt; this.spin += (this.power - this.spin) * dt * 3 }
+      else {
+        const off = Math.sin(2 * (REST - this.angle)) // settle back to a slashed zero
+        this.spin += (Math.abs(this.spin) < 2.5 ? off * 5 : 0) * dt
+        this.spin *= Math.exp(-1.5 * dt)
+      }
+      this.angle += this.spin * dt
+    }
+    const c = Math.cos(this.angle), s = Math.sin(this.angle)
+    for (const b of this.balls) {
+      b.vy += 5 * dt
+      b.x += b.vx * dt
+      b.y += b.vy * dt
+    }
+    for (let i = 0; i < this.balls.length; i++) for (let j = i + 1; j < this.balls.length; j++) {
+      const a = this.balls[i], b = this.balls[j]
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .001, gap = a.r + b.r - d
+      if (gap <= 0 || a.side !== b.side) continue
+      const nx = dx / d, ny = dy / d, ma = a.r * a.r, mb = b.r * b.r, m = ma + mb
+      a.x -= nx * gap * mb / m; a.y -= ny * gap * mb / m
+      b.x += nx * gap * ma / m; b.y += ny * gap * ma / m
+      const v = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny
+      if (v < 0) {
+        const k = 1.25 * v / m
+        a.vx += k * mb * nx; a.vy += k * mb * ny
+        b.vx -= k * ma * nx; b.vy -= k * ma * ny
+      }
+    }
+    for (const b of this.balls) {
+      // Each ball stays on its own side of the slash.
+      const side = (b.y * c - b.x * s) * b.side, near = b.r + .045
+      if (side < near) this.hit(b, -s * b.side, c * b.side, near - side)
+      const d = Math.hypot(b.x, b.y)
+      if (d > 1 - b.r) this.hit(b, -b.x / d, -b.y / d, d - 1 + b.r)
+      if (Math.hypot(b.vx, b.vy) > .15) b.turn += b.vx / b.r * dt * .6
+      else b.turn -= Math.sin(b.turn) * dt * 5
+    }
+  }
+
+  // Push a ball out of a moving surface with normal n, then bounce and drag it along.
+  hit(b, nx, ny, depth) {
+    b.x += nx * depth; b.y += ny * depth
+    const sx = -this.spin * b.y, sy = this.spin * b.x
+    let vx = b.vx - sx, vy = b.vy - sy
+    const n = vx * nx + vy * ny
+    if (n > 0) return
+    const bounce = n < -.4 ? 1.35 : 1
+    vx -= bounce * n * nx; vy -= bounce * n * ny
+    const t = vx * -ny + vy * nx
+    vx -= t * -ny * .03; vy -= t * nx * .03
+    b.vx = vx + sx; b.vy = vy + sy
+  }
+
+  tick(dt) {
+    for (let i = 0; i < 8; i++) this.step(dt / 8)
+    const busy = this.held || this.motor > 0 || Math.abs(this.spin) > .02 || this.balls.some(b => Math.hypot(b.vx, b.vy) > .15 || Math.abs(Math.sin(b.turn / 2)) > .03)
+    this.quiet = busy ? 0 : this.quiet + dt
+    return this.quiet < 1.5
+  }
+
+  draw() {
+    const { ctx, canvas } = this, R = canvas.width / 2
+    ctx.setTransform(R, 0, 0, R, R, R)
+    ctx.clearRect(-1, -1, 2, 2)
+    ctx.strokeStyle = INK
+    ctx.lineWidth = .09
+    ctx.beginPath()
+    ctx.moveTo(-Math.cos(this.angle) * 1.1, -Math.sin(this.angle) * 1.1)
+    ctx.lineTo(Math.cos(this.angle) * 1.1, Math.sin(this.angle) * 1.1)
+    ctx.stroke()
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    for (const b of this.balls) {
+      ctx.setTransform(R, 0, 0, R, R + b.x * R, R + b.y * R)
+      ctx.rotate(b.turn)
+      ctx.fillStyle = b === this.lit ? INK : b.color
+      ctx.beginPath()
+      ctx.arc(0, 0, b.r, 0, TAU)
+      ctx.fill()
+      ctx.fillStyle = b === this.lit ? b.color : INK
+      // Canvas text is unreliable below 1px, so draw it in hundredths.
+      ctx.scale(.01, .01)
+      ctx.font = '700 10px "Familjen Grotesk", sans-serif'
+      const widest = Math.max(...b.words.map(w => ctx.measureText(w).width))
+      const fit = Math.min(b.r * 165 / widest, b.r * 150 / (b.words.length * 10), 1.9)
+      ctx.scale(fit, fit)
+      b.words.forEach((w, i) => ctx.fillText(w, 0, (i - (b.words.length - 1) / 2) * 9.5))
+    }
+  }
+
+  at(e) {
+    const box = this.canvas.getBoundingClientRect()
+    return { x: (e.clientX - box.x) / box.width * 2 - 1, y: (e.clientY - box.y) / box.height * 2 - 1 }
+  }
+
+  ballAt({ x, y }) { return this.balls.find(b => Math.hypot(b.x - x, b.y - y) < b.r) || null }
+
+  light(ball) {
+    if (ball === this.lit) return
+    this.lit?.li.classList.remove('lit')
+    this.lit = ball
+    ball?.li.classList.add('lit')
+    this.canvas.classList.toggle('on-ball', !!ball)
+    this.draw()
+  }
+
+  grab(e) {
+    const p = this.at(e)
+    this.canvas.setPointerCapture(e.pointerId)
+    this.held = { angle: Math.atan2(p.y, p.x), time: e.timeStamp, travel: 0, ball: this.ballAt(p) }
+    this.motor = 0
+    this.spin = 0
+    this.canvas.classList.add('held')
+    this.wake()
+  }
+
+  move(e) {
+    const p = this.at(e)
+    if (!this.held) return this.light(this.ballAt(p))
+    const angle = Math.atan2(p.y, p.x)
+    const delta = Math.atan2(Math.sin(angle - this.held.angle), Math.cos(angle - this.held.angle))
+    const dt = Math.max(e.timeStamp - this.held.time, 4) / 1000
+    this.angle += delta
+    this.spin = this.spin * .6 + Math.max(-14, Math.min(14, delta / dt)) * .4
+    this.held.travel += Math.abs(delta)
+    this.held.angle = angle
+    this.held.time = e.timeStamp
+  }
+
+  drop(e) {
+    if (!this.held) return
+    const { ball, travel } = this.held
+    this.held = null
+    this.canvas.classList.remove('held')
+    if (e && ball && travel < .04) window.open(ball.url, '_blank', 'noopener')
+  }
+
+  hop(li) {
+    const b = this.balls.find(b => b.li === li)
+    if (!b || still) return
+    b.vy = -2.2
+    this.wake()
+  }
+}
+
+let running = false, last
+function start() {
+  if (running) return
+  running = true
+  last = performance.now()
+  requestAnimationFrame(frame)
+}
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 1 / 30)
+  last = now
+  let alive = false
+  for (const d of drums) { alive = d.tick(dt) || alive; d.draw() }
+  // At full speed the whole word shakes, like a washing machine on spin.
+  const shake = still ? 0 : Math.max(0, Math.max(...drums.map(d => Math.abs(d.spin))) - 7) * .7
+  h1.style.transform = shake ? `translate(${Math.sin(now * .09) * shake}px, ${Math.cos(now * .13) * shake}px) rotate(${Math.sin(now * .07) * shake * .04}deg)` : ''
+  running = alive
+  if (alive) requestAnimationFrame(frame)
+}
+
+let drums = []
+drums = [...document.querySelectorAll('canvas')].map(c => new Drum(c))
+if (still) drums.forEach(d => { for (let i = 0; i < 400; i++) d.tick(1 / 60); d.draw() })
+
+addEventListener('resize', () => drums.forEach(d => d.resize()))
+document.fonts.load('700 10px "Familjen Grotesk"').then(() => drums.forEach(d => d.draw()))
+
+let scrolled = scrollY
+addEventListener('scroll', () => {
+  const by = scrollY - scrolled
+  scrolled = scrollY
+  if (still) return
+  drums.forEach((d, i) => { d.spin = Math.max(-9, Math.min(9, d.spin + by * .006 * (i ? -1 : 1))); d.wake() })
+}, { passive: true })
+
+const button = document.querySelector('button')
+button.hidden = false
+button.onclick = () => drums.forEach((d, i) => {
+  d.motor = still ? .6 : 2.2
+  d.power = (still ? 3 : 15) * (i ? -1 : 1)
+  d.wake()
+})
+
+// The lists in the HTML are at most a few hours old. Fetch the live ones and drop in anything new.
+load().then(data => drums.forEach(d => {
+  const fresh = document.createElement('ul')
+  fresh.innerHTML = list(data[d.ul.id])
+  const key = ul => [...ul.children].map(li => li.textContent).join()
+  if (!fresh.children.length || key(fresh) === key(d.ul)) return
+  d.lit = null
+  d.ul.replaceChildren(...fresh.children)
+  d.fill()
+})).catch(() => {})
+</script>
+</body>
+</html>
