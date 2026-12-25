@@ -1,0 +1,26 @@
+name: Sync work from GitHub
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [sync.mjs, index.html]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: node sync.mjs
+      - run: |
+          git diff --quiet && exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git commit -am "Sync work from GitHub"
+          git push
+          gh api -X POST repos/${{ github.repository }}/pages/builds
